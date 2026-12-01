@@ -1,0 +1,9 @@
+node_modules/
+dist/
+outputs/
+.sites-runtime/
+.env*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
