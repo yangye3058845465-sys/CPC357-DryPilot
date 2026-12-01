@@ -11,7 +11,7 @@ const eventTime = new Intl.DateTimeFormat('en-GB', {
 const shortTime = new Intl.DateTimeFormat('en-GB', {timeZone: timezone, hour: '2-digit', minute: '2-digit'});
 const shortDate = new Intl.DateTimeFormat('en-GB', {timeZone: timezone, day: 'numeric', month: 'short'});
 const countFormat = new Intl.NumberFormat();
-const number = value => Number.isFinite(value) ? value.toFixed(1) : '—';
+const number = value => Number.isFinite(value) ? value.toFixed(1) : '��';
 const isOffline = row => row && Date.now() - row.received_at >= 35_000;
 const rangeButtons = [...document.querySelectorAll('[data-window]')];
 
@@ -62,12 +62,12 @@ function renderLatest(row) {
  text('temperature', number(row.temperature_c));
  text('humidity', number(row.humidity_pct));
  text('temperature-note', row.dht_valid ? 'Latest valid DHT22 measurement' : 'Climate sensor reading unavailable');
- text('humidity-note', row.dht_valid ? 'Ambient air · DHT22' : 'Climate sensor reading unavailable');
- text('contact', ({wet: 'Wet', dry: 'Dry', checking: 'Checking'})[row.contact] ?? '—');
- text('cover', ({open: 'Open', closed: 'Closed', error: 'Fault'})[row.cover_cmd] ?? '—');
- text('contact-note', row.contact === 'wet' ? 'Water contact detected' : 'Fork probe · threshold detection');
+ text('humidity-note', row.dht_valid ? 'Ambient air �� DHT22' : 'Climate sensor reading unavailable');
+ text('contact', ({wet: 'Wet', dry: 'Dry', checking: 'Checking'})[row.contact] ?? '��');
+ text('cover', ({open: 'Open', closed: 'Closed', error: 'Fault'})[row.cover_cmd] ?? '��');
+ text('contact-note', row.contact === 'wet' ? 'Water contact detected' : 'Fork probe �� threshold detection');
  $('contact-note').classList.toggle('wet', row.contact === 'wet');
- text('rssi', Number.isFinite(row.rssi_dbm) ? row.rssi_dbm + ' dBm' : '—');
+ text('rssi', Number.isFinite(row.rssi_dbm) ? row.rssi_dbm + ' dBm' : '��');
  text('motion', row.servo_moving ? 'Moving' : 'Idle');
  text('buzzer', row.buzzer_active ? 'Sounding' : 'Idle');
 }
@@ -138,7 +138,7 @@ function renderEvents(data) {
   title.textContent = event.contact !== event.previous_contact
    ? ({wet: 'Water contact detected', dry: 'Probe confirmed dry', checking: 'Checking contact'})[event.contact]
    : 'Cover command changed';
-  note.textContent = 'Cover target: ' + event.cover_cmd + ' · Contact: ' + event.contact;
+  note.textContent = 'Cover target: ' + event.cover_cmd + ' �� Contact: ' + event.contact;
   time.textContent = eventTime.format(event.received_at);
   time.dateTime = new Date(event.received_at).toISOString();
   detail.append(title, note);
@@ -153,14 +153,14 @@ function renderHistory(data) {
  renderLatest(data.latest);
  const {start, end, endsAtLastReading} = data.period;
  const dates = dateTime.format(start) + ' to ' + dateTime.format(end) + ' MYT';
- text('history-period', dates + (endsAtLastReading ? ' · Ends at the last upload' : ''));
+ text('history-period', dates + (endsAtLastReading ? ' �� Ends at the last upload' : ''));
  $('empty').hidden = !!data.series.length;
  $('charts').hidden = !data.series.length;
  $('export').disabled = !data.summary.samples;
  text('empty-message', data.latest ? 'No readings in this period.' : 'Saved readings will appear after the first upload.');
  const count = data.summary.samples;
  text('sample-count', countFormat.format(count) + (count === 1 ? ' recorded sample' : ' recorded samples'));
- text('mean-temperature', number(data.summary.mean_temperature_c) + ' °C average');
+ text('mean-temperature', number(data.summary.mean_temperature_c) + ' ��C average');
  text('mean-humidity', number(data.summary.mean_humidity_pct) + '% average');
  chart('temperature-chart', data, 'temperature_c', '#ce7355');
  chart('humidity-chart', data, 'humidity_pct', '#427db6');

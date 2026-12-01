@@ -83,3 +83,13 @@ Use authorized runtime configuration for real passwords, keys and tokens. The ho
 
 The fork probe detects water contact at its location. The cover value is the servo command, and the bench prototype uses an unloaded servo. The intended SDG 11 scenario is a shared drying space in student housing. Weekly wetting incidents and repeat washes are proposed measures for a future trial.
 
+
+## Deploy on Cloudflare Workers
+
+The Workers deployment uses a `workers.dev` hostname. Connect this branch to a Worker in your Cloudflare account, with `npm run build` as the build command and `npx wrangler@4 deploy` as the deploy command. The configuration enables Node.js compatibility and provisions a D1 binding named `DB`. Use Wrangler 4.45 or later for automatic provisioning.
+
+1. Apply `drizzle/0000_readings.sql` to the bound D1 database with `npx wrangler@4 d1 migrations apply DB --remote` after provisioning. Backfill historical readings separately before cutting over if they must appear on the new dashboard.
+2. Configure Worker secrets `DASHBOARD_PASSWORD` (a strong password at least 20 characters long) and `INGEST_TOKEN` (64 lowercase hexadecimal characters). The service stays closed until both secrets are configured. In the browser, sign in as `drypilot` with `DASHBOARD_PASSWORD`.
+3. Set the gateway's `cloudOrigin` to the deployed `https://...workers.dev` URL and its `serviceToken` to `INGEST_TOKEN`. Restart the gateway and verify that a new reading appears. Keep its existing UDP key and NodeMCU configuration.
+
+Keep the D1 export and all secret values outside this repository.

@@ -1,0 +1,11 @@
+{
+  "name": "drypilot",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "drypilot", "migrations_dir": "drizzle" }
+  ]
+}
